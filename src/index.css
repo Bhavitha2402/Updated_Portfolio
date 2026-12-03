@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dark Portfolio Design System - All colors, gradients, fonts, etc defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark Theme Base Colors */
+    --background: 240 10% 3.9%;
+    --background-secondary: 240 6% 8%;
+    --background-tertiary: 240 4% 12%;
+    --foreground: 0 0% 98%;
+    --foreground-muted: 240 5% 84%;
+    
+    /* Accent Colors - Neon/Gradient Theme */
+    --primary: 230 100% 69%;
+    --primary-glow: 230 100% 85%;
+    --secondary: 280 100% 70%;
+    --accent: 180 100% 50%;
+    --accent-glow: 180 100% 80%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(230 100% 69%), hsl(280 100% 70%));
+    --gradient-hero: linear-gradient(135deg, hsl(240 10% 3.9%) 0%, hsl(240 6% 8%) 50%, hsl(230 100% 10%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(240 4% 12%) 0%, hsl(240 6% 8%) 100%);
+    
+    /* Glows & Effects */
+    --glow-primary: 0 0 20px hsl(230 100% 69% / 0.3);
+    --glow-secondary: 0 0 20px hsl(280 100% 70% / 0.3);
+    --glow-accent: 0 0 20px hsl(180 100% 50% / 0.3);
+    --shadow-card: 0 8px 32px hsl(230 100% 10% / 0.3);
+    
+    /* Component Colors */
+    --card: 240 4% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 4% 12%;
+    --popover-foreground: 0 0% 98%;
+    --primary-foreground: 240 10% 3.9%;
+    --secondary-foreground: 240 10% 3.9%;
+    --muted: 240 4% 15%;
+    --muted-foreground: 240 5% 64%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 4% 20%;
+    --input: 240 4% 16%;
+    --ring: 230 100% 69%;
+    --radius: 0.75rem;
+    
+    /* Animations */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    /* Typography */
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  /* Dark theme is default - no .dark class needed */
+  .light {
+    /* Light mode override if needed later */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+  }
+}
+
+@layer components {
+  /* Portfolio Section Styles */
+  .portfolio-section {
+    @apply py-20 px-4 relative;
+  }
+  
+  .portfolio-container {
+    @apply max-w-6xl mx-auto;
+  }
+  
+  .section-title {
+    @apply text-4xl md:text-5xl font-bold text-center mb-16 relative;
+    background: var(--gradient-primary);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  /* Glow Effects */
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+  
+  .glow-secondary {
+    box-shadow: var(--glow-secondary);
+  }
+  
+  .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+  
+  /* Animated Background */
+  .hero-bg {
+    background: var(--gradient-hero);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(circle at 20% 50%, hsl(230 100% 69% / 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, hsl(280 100% 70% / 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 80%, hsl(180 100% 50% / 0.1) 0%, transparent 50%);
+    animation: float 20s ease-in-out infinite;
+  }
+  
+  /* Card Styles */
+  .portfolio-card {
+    @apply relative p-6 rounded-xl border transition-all duration-300;
+    background: var(--gradient-card);
+    border-color: hsl(var(--border));
+    box-shadow: var(--shadow-card);
+  }
+  
+  .portfolio-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--glow-primary), var(--shadow-card);
+  }
+  
+  /* Button Variants */
+  .btn-primary {
+    @apply px-8 py-4 rounded-full font-semibold transition-all duration-300;
+    background: var(--gradient-primary);
+    color: hsl(var(--primary-foreground));
+  }
+  
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--glow-primary);
+  }
+  
+  .btn-outline {
+    @apply px-8 py-4 rounded-full font-semibold border-2 transition-all duration-300;
+    border-color: hsl(var(--primary));
+    color: hsl(var(--primary));
+    background: transparent;
+  }
+  
+  .btn-outline:hover {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    box-shadow: var(--glow-primary);
+  }
+}
+
+@layer utilities {
+  /* Animation Keyframes */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-30px) rotate(2deg); }
+    66% { transform: translateY(-20px) rotate(-2deg); }
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: var(--glow-primary); }
+    50% { box-shadow: var(--glow-secondary); }
+  }
+  
+  @keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  
+  /* Utility Classes */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+  }
+  
+  .text-gradient {
+    background: var(--gradient-primary);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
